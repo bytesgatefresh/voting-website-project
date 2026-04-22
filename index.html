@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockVote — Blockchain Electronic Voting System</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Rajdhani (display) + Source Sans 3 (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <div class="nav-logo" onclick="showSection('home')">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Block<strong>Vote</strong></span>
+      </div>
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Nav links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#" class="nav-link" data-section="vote">Vote</a></li>
+        <li><a href="#" class="nav-link" data-section="results">Results</a></li>
+        <li><a href="#" class="nav-link" data-section="admin">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       SECTION 1 — LANDING / HERO
+  ============================================================ -->
+  <section class="section active" id="section-home">
+
+    <!-- Animated background grid -->
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="glow-orb glow-1"></div>
+      <div class="glow-orb glow-2"></div>
+    </div>
+
+    <div class="hero-content">
+      <!-- Badge -->
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Election 2025 — Secure &amp; Transparent
+      </div>
+
+      <h1 class="hero-title">
+        Blockchain<br /><span class="accent">Voting System</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Cast your vote with confidence. Every ballot is cryptographically
+        secured, immutably recorded on the blockchain, and publicly
+        verifiable — making fraud mathematically impossible.
+      </p>
+
+      <!-- Feature pills -->
+      <div class="hero-features">
+        <span class="feature-pill">🔐 End-to-End Encrypted</span>
+        <span class="feature-pill">⛓ Immutable Ledger</span>
+        <span class="feature-pill">🌐 Publicly Verifiable</span>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="showSection('vote')">
+          <span class="btn-icon">🗳</span> Login to Vote
+        </button>
+        <button class="btn btn-outline" onclick="showSection('results')">
+          <span class="btn-icon">📊</span> View Results
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating blockchain visualizer -->
+    <div class="chain-visual" aria-hidden="true">
+      <div class="block-node" style="--delay:0s">Block #4821</div>
+      <div class="chain-connector"></div>
+      <div class="block-node active-block" style="--delay:0.3s">Block #4822</div>
+      <div class="chain-connector"></div>
+      <div class="block-node" style="--delay:0.6s">Block #4823</div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 2 — ABOUT
+  ============================================================ -->
+  <section class="section" id="section-about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About the System</span>
+        <h2 class="section-title">Why Blockchain Voting?</h2>
+        <p class="section-desc">
+          Traditional voting systems are vulnerable to tampering, fraud, and
+          human error. Our blockchain-based solution eliminates these risks
+          through decentralized, cryptographic verification.
+        </p>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="card-icon">🔐</div>
+          <h3>Cryptographic Security</h3>
+          <p>Each vote is hashed using SHA-256 and recorded as an immutable transaction on the distributed ledger, preventing any post-submission alteration.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">👁</div>
+          <h3>Full Transparency</h3>
+          <p>All transactions are publicly visible on the blockchain explorer. Any citizen can independently verify results without relying on a central authority.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">🪪</div>
+          <h3>Voter Anonymity</h3>
+          <p>Zero-knowledge proofs ensure your vote remains private while still being verifiable. Your identity is never linked to your ballot on the public chain.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">⚡</div>
+          <h3>Real-Time Results</h3>
+          <p>Vote tallies update instantly as ballots are recorded. Results are mathematically final and tamper-proof the moment they are committed to the chain.</p>
+        </div>
+      </div>
+
+      <!-- How it works timeline -->
+      <div class="section-header" style="margin-top: 4rem;">
+        <h2 class="section-title">How It Works</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h4>Voter Authentication</h4>
+            <p>Voter presents their National ID and PIN. Identity is verified against the government electoral register.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h4>Ballot Encryption</h4>
+            <p>Your vote selection is encrypted with your unique cryptographic key before being broadcast to the network.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h4>Blockchain Recording</h4>
+            <p>Network validators confirm the transaction and permanently inscribe it into the next block on the chain.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h4>Receipt Issued</h4>
+            <p>A unique transaction hash is returned to you as proof your vote was recorded — verifiable by anyone, anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 3 — VOTER AUTHENTICATION (Login)
+  ============================================================ -->
+  <section class="section" id="section-vote">
+    <div class="container container-narrow">
+
+      <div class="auth-wrapper">
+        <!-- Login panel -->
+        <div class="auth-panel" id="authPanel">
+          <div class="auth-header">
+            <span class="auth-icon">🗳</span>
+            <h2>Voter Authentication</h2>
+            <p>Enter your credentials to access the secure voting portal</p>
+          </div>
+
+          <form class="auth-form" id="loginForm" novalidate>
+
+            <div class="form-group">
+              <label for="voterId">Voter ID</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🪪</span>
+                <input
+                  type="text"
+                  id="voterId"
+                  name="voterId"
+                  placeholder="e.g. VTR-2025-00142"
+                  autocomplete="off"
+                  maxlength="20"
+                />
+              </div>
+              <span class="field-error" id="voterIdError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="voterPin">PIN Number</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔑</span>
+                <input
+                  type="password"
+                  id="voterPin"
+                  name="voterPin"
+                  placeholder="Enter your 4–6 digit PIN"
+                  maxlength="6"
+                />
+                <button type="button" class="pin-toggle" id="pinToggle" aria-label="Show PIN">👁</button>
+              </div>
+              <span class="field-error" id="voterPinError"></span>
+            </div>
+
+            <!-- Global error -->
+            <div class="form-alert" id="loginAlert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+              <span class="btn-text">Authenticate &amp; Enter</span>
+              <span class="btn-loader" id="loginLoader" hidden>⏳</span>
+            </button>
+
+          </form>
+
+          <p class="auth-note">
+            🔒 This portal is secured with TLS 1.3 encryption. Your session
+            is monitored for security purposes.
+          </p>
+
+          <!-- Demo hint -->
+          <div class="demo-hint">
+            <strong>Demo credentials:</strong> ID: <code>VTR-2025-00142</code> | PIN: <code>1234</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 4 — VOTING DASHBOARD
+  ============================================================ -->
+  <section class="section" id="section-dashboard">
+    <div class="container">
+
+      <div class="dashboard-header">
+        <div>
+          <span class="section-label">Voting Portal</span>
+          <h2 class="section-title" id="welcomeMessage">Welcome, Voter</h2>
+          <p class="section-desc">Presidential Election 2025 — Select one candidate below</p>
+        </div>
+        <div class="election-status">
+          <span class="status-dot"></span>
+          Election LIVE
+        </div>
+      </div>
+
+      <!-- Candidates grid -->
+      <div class="candidates-grid" id="candidatesGrid">
+
+        <!-- Candidate 1 -->
+        <div class="candidate-card" data-candidate="0">
+          <div class="candidate-party-bar" style="background: #1a56db;"></div>
+          <div class="candidate-avatar">👨‍💼</div>
+          <h3 class="candidate-name">Adeola Johnson</h3>
+          <span class="candidate-party" style="color:#1a56db;">People's Democratic Party</span>
+          <p class="candidate-bio">Former Minister of Finance with 20 years of public service. Advocates for economic reform and rural development.</p>
+          <button class="btn btn-vote" data-id="0">
+            Cast Vote
+          </button>
+        </div>
+
+        <!-- Candidate 2 -->
+        <div class="candidate-card" data-candidate="1">
+          <div class="candidate-party-bar" style="background: #c0392b;"></div>
+          <div class="candidate-avatar">👩‍💼</div>
+          <h3 class="candidate-name">Ngozi Okonkwo</h3>
+          <span class="candidate-party" style="color:#c0392b;">All Progressives Congress</span>
+          <p class="candidate-bio">Renowned economist and former state governor. Champions digital transformation and healthcare accessibility.</p>
+          <button class="btn btn-vote" data-id="1">
+            Cast Vote
+          </button>
+        </div>
+
+        <!-- Candidate 3 -->
+        <div class="candidate-card" data-candidate="2">
+          <div class="candidate-party-bar" style="background: #16a085;"></div>
+          <div class="candidate-avatar">👨‍⚖️</div>
+          <h3 class="candidate-name">Emeka Chibueze</h3>
+          <span class="candidate-party" style="color:#16a085;">Labour Party</span>
+          <p class="candidate-bio">Constitutional lawyer and civil rights activist. Focuses on judicial independence and anti-corruption legislation.</p>
+          <button class="btn btn-vote" data-id="2">
+            Cast Vote
+          </button>
+        </div>
+
+        <!-- Candidate 4 -->
+        <div class="candidate-card" data-candidate="3">
+          <div class="candidate-party-bar" style="background: #8e44ad;"></div>
+          <div class="candidate-avatar">👩‍🔬</div>
+          <h3 class="candidate-name">Fatima Al-Hassan</h3>
+          <span class="candidate-party" style="color:#8e44ad;">New Nigeria Movement</span>
+          <p class="candidate-bio">Tech entrepreneur and STEM advocate. Pledges to modernise infrastructure and invest in youth education.</p>
+          <button class="btn btn-vote" data-id="3">
+            Cast Vote
+          </button>
+        </div>
+
+      </div>
+
+      <button class="btn btn-outline" id="logoutBtn" onclick="logoutVoter()">
+        🚪 Logout
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONFIRMATION MODAL
+  ============================================================ -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-icon">⚠️</div>
+      <h3 id="modalTitle">Confirm Your Vote</h3>
+      <p>You are about to cast your vote for:</p>
+      <div class="modal-candidate" id="modalCandidateName">—</div>
+      <p class="modal-warning">
+        This action is <strong>irreversible</strong>. Once recorded on the blockchain, your vote cannot be changed or withdrawn.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelVote">Cancel</button>
+        <button class="btn btn-primary" id="confirmVote">Confirm Vote</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 5 — BLOCKCHAIN RECEIPT
+  ============================================================ -->
+  <section class="section" id="section-receipt">
+    <div class="container container-narrow">
+
+      <div class="receipt-wrapper">
+        <div class="receipt-card">
+          <!-- Success header -->
+          <div class="receipt-header">
+            <div class="receipt-check">✓</div>
+            <h2>Vote Successfully Recorded</h2>
+            <p>Your ballot has been immutably inscribed on the blockchain</p>
+          </div>
+
+          <!-- Receipt details -->
+          <div class="receipt-body">
+            <div class="receipt-row">
+              <span class="receipt-label">Candidate</span>
+              <span class="receipt-value" id="receiptCandidate">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Transaction Hash</span>
+              <span class="receipt-value hash" id="receiptHash">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Block Number</span>
+              <span class="receipt-value" id="receiptBlock">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Timestamp</span>
+              <span class="receipt-value" id="receiptTimestamp">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Network</span>
+              <span class="receipt-value">BlockVote Chain — Mainnet</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Confirmations</span>
+              <span class="receipt-value confirmed" id="receiptConfirmations">Awaiting…</span>
+            </div>
+          </div>
+
+          <!-- QR placeholder -->
+          <div class="qr-section">
+            <div class="qr-placeholder" id="qrCode">
+              <!-- Drawn by JS -->
+            </div>
+            <p class="qr-label">Scan to verify on blockchain explorer</p>
+          </div>
+
+          <div class="receipt-footer">
+            <button class="btn btn-outline" onclick="showSection('results')">
+              📊 View Live Results
+            </button>
+            <button class="btn btn-primary" onclick="printReceipt()">
+              🖨 Print Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 6 — LIVE RESULTS
+  ============================================================ -->
+  <section class="section" id="section-results">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label">Live Tally</span>
+        <h2 class="section-title">Election Results</h2>
+        <p class="section-desc">Real-time vote counts pulled directly from the blockchain ledger</p>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="results-stats" id="resultsStats">
+        <div class="stat-box">
+          <span class="stat-num" id="totalVotesCast">0</span>
+          <span class="stat-lbl">Votes Cast</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">12,847</span>
+          <span class="stat-lbl">Registered Voters</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="turnoutPct">0%</span>
+          <span class="stat-lbl">Voter Turnout</span>
+        </div>
+      </div>
+
+      <!-- Results bars -->
+      <div class="results-list" id="resultsList">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="results-note">
+        <span>🔗</span>
+        Last updated: <span id="lastUpdated">—</span> &nbsp;·&nbsp;
+        Data source: BlockVote Chain Block Explorer
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 7 — ADMIN DASHBOARD
+  ============================================================ -->
+  <section class="section" id="section-admin">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label">Admin Panel</span>
+        <h2 class="section-title">Election Control Centre</h2>
+        <p class="section-desc">Authorised personnel only — Presidential Election 2025</p>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="admin-stats">
+        <div class="admin-card accent-blue">
+          <div class="admin-card-icon">👥</div>
+          <div class="admin-card-body">
+            <span class="admin-card-label">Registered Voters</span>
+            <span class="admin-card-value">12,847</span>
+          </div>
+        </div>
+        <div class="admin-card accent-green">
+          <div class="admin-card-icon">🗳</div>
+          <div class="admin-card-body">
+            <span class="admin-card-label">Votes Cast</span>
+            <span class="admin-card-value" id="adminVotesCast">0</span>
+          </div>
+        </div>
+        <div class="admin-card accent-orange">
+          <div class="admin-card-icon">📋</div>
+          <div class="admin-card-body">
+            <span class="admin-card-label">Pending Validation</span>
+            <span class="admin-card-value" id="adminPending">0</span>
+          </div>
+        </div>
+        <div class="admin-card accent-purple">
+          <div class="admin-card-icon">⛓</div>
+          <div class="admin-card-body">
+            <span class="admin-card-label">Blockchain Height</span>
+            <span class="admin-card-value" id="adminBlockHeight">4,822</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Election status toggle -->
+      <div class="admin-section-box">
+        <h3>Election Status</h3>
+        <div class="status-toggle-row">
+          <div class="election-status-display" id="electionStatusDisplay">
+            <span class="status-dot"></span>
+            <strong>ACTIVE</strong> — Voting window open
+          </div>
+          <button class="btn btn-outline btn-sm" id="toggleElectionBtn" onclick="toggleElection()">
+            Suspend Election
+          </button>
+        </div>
+        <div class="progress-row">
+          <span>Turnout</span>
+          <div class="admin-progress-bar">
+            <div class="admin-progress-fill" id="adminTurnoutBar" style="width: 0%"></div>
+          </div>
+          <span id="adminTurnoutText">0%</span>
+        </div>
+      </div>
+
+      <!-- Candidate stats table -->
+      <div class="admin-section-box">
+        <h3>Candidate Statistics</h3>
+        <table class="admin-table" id="adminTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate</th>
+              <th>Party</th>
+              <th>Votes</th>
+              <th>Share</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Recent transactions -->
+      <div class="admin-section-box">
+        <h3>Recent Blockchain Transactions</h3>
+        <div class="tx-list" id="txList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="logo-icon">⬡</span>
+            <span class="logo-text">Block<strong>Vote</strong></span>
+          </div>
+          <p>Secure, transparent, and tamper-proof elections powered by distributed ledger technology.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('about')">About</a></li>
+            <li><a href="#" onclick="showSection('results')">Results</a></li>
+            <li><a href="#" onclick="showSection('admin')">Admin</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Audit Reports</a></li>
+            <li><a href="#">Open Source</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 BlockVote — Final Year Project Demo &nbsp;|&nbsp; Built with transparency in mind</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Link JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
